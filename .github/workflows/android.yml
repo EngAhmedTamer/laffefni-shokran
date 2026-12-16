@@ -1,0 +1,53 @@
+name: Build Android app (APK)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Gradle assembleDebug
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk laffefni-shokran.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laffefni-shokran-apk
+          path: laffefni-shokran.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-build-${{ github.run_number }}
+          name: "لففني شكراً — Android build ${{ github.run_number }}"
+          body: |
+            Android app built from ${{ github.sha }}.
+            Download **laffefni-shokran.apk** on your phone and open it to install (allow "install unknown apps" for your browser once).
+            التطبيق عربي وإنجليزي — زرار اللغة فوق في الهيدر.
+          files: laffefni-shokran.apk
+          make_latest: true

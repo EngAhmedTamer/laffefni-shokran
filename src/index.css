@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  body.font-ar {
+    font-family: 'IBM Plex Sans Arabic', 'Manrope', system-ui, sans-serif;
+  }
+  body.font-en {
+    font-family: 'Manrope', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    @apply text-sea;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  body.font-en h1, body.font-en h2 {
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    @apply bg-sunset text-white;
+  }
+  :focus-visible {
+    outline: 2px solid #E88A55;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  input, select, textarea, button {
+    font: inherit;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  /* grid tracks never grow past the viewport because of wide content */
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+  }
+  .kicker {
+    @apply inline-flex items-center gap-3 text-[13px] font-semibold text-sunset-600;
+  }
+  .kicker::before {
+    content: '';
+    @apply block h-px w-8 bg-sunset;
+  }
+  .display {
+    font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+    line-height: 1.04;
+  }
+  .h-section {
+    font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+    line-height: 1.08;
+  }
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-sunset text-white hover:bg-sunset-600;
+  }
+  .btn-dark {
+    @apply btn bg-sea text-paper hover:bg-sea-900;
+  }
+  .btn-ghost {
+    @apply btn border border-sea/20 text-sea hover:border-sea hover:bg-sea hover:text-paper;
+  }
+  .btn-light {
+    @apply btn border border-white/40 text-white backdrop-blur-[2px] hover:bg-white hover:text-sea;
+  }
+  .chip {
+    @apply inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-sea/15 bg-white px-4 text-sm font-medium text-ink-600 transition hover:border-sea/40;
+  }
+  .chip-on {
+    @apply border-sea bg-sea text-paper hover:border-sea;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-sea/15 bg-white px-4 py-3 text-[16px] text-ink outline-none transition placeholder:text-ink-400 focus:border-sea focus:ring-2 focus:ring-sea/15;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink-600;
+  }
+  .rule {
+    @apply h-px w-full bg-sea/10;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-ed p {
+    @apply mb-5 text-[17px] leading-[1.85] text-ink-600;
+  }
+  .prose-ed h2 {
+    @apply mb-4 mt-10 text-2xl;
+  }
+  .prose-ed ul {
+    @apply mb-6 space-y-2.5;
+  }
+  .prose-ed li {
+    @apply relative ps-6 text-[17px] leading-[1.75] text-ink-600;
+  }
+  .prose-ed li::before {
+    content: '';
+    @apply absolute top-[0.7em] h-1.5 w-1.5 rounded-full bg-sunset;
+    inset-inline-start: 0.25rem;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .snap-row {
+    @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2;
+  }
+  .snap-row > * {
+    @apply snap-start;
+    min-width: 0;
+    flex: none;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(18, 59, 80, 0.06) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .flip-rtl {
+    transform: scaleX(1);
+  }
+  [dir='rtl'] .flip-rtl {
+    transform: scaleX(-1);
+  }
+}
+
+/* Leaflet: our own markers and popups, no remote images */
+div.leaflet-container {
+  font: inherit;
+  background: #DCE8EE;
+}
+.ls-marker {
+  display: grid;
+  place-items: center;
+}
+.ls-marker span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #E88A55;
+  border: 3px solid #F8F6F0;
+  box-shadow: 0 0 0 1px rgba(18, 59, 80, 0.35), 0 4px 10px rgba(18, 59, 80, 0.3);
+  transition: transform 0.2s;
+}
+.ls-marker.active span,
+.ls-marker:hover span {
+  transform: scale(1.35);
+  background: #123B50;
+}
+.leaflet-container .ls-label {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #123B50;
+  font-weight: 700;
+  font-size: 12px;
+  text-shadow: 0 0 3px #F8F6F0, 0 0 3px #F8F6F0, 0 0 3px #F8F6F0;
+  padding: 0;
+}
+.leaflet-container .ls-label::before {
+  display: none;
+}
+.leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-container .leaflet-popup-content {
+  margin: 0;
+  line-height: 1.5;
+  width: 240px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

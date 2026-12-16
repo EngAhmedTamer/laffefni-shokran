@@ -1,0 +1,125 @@
+import type { Collection } from './types';
+
+export const COLLECTIONS: Collection[] = [
+  {
+    slug: 'best-beaches',
+    title: { ar: 'أجمل ١٠ شواطئ في مصر', en: "Egypt's 10 most beautiful beaches" },
+    dek: { ar: 'من الفيروزي المتوسطي لشعاب البحر الأحمر — الشواطئ اللي تستاهل المشوار.', en: 'From Mediterranean turquoise to Red Sea reefs — the beaches worth the drive.' },
+    cover: 'dahab-lagoon',
+    items: [
+      { dest: 'dahab', note: { ar: 'البلو لاجون: لسان رملي أبيض ومية تركواز مفيش زيها.', en: 'Blue Lagoon: a white spit and unmatched turquoise.' } },
+      { dest: 'north-coast', note: { ar: 'شاطئ عجيبة في مطروح: خليج بين صخور عالية.', en: 'Agiba, Matrouh: a cove between tall cliffs.' } },
+      { dest: 'marsa-alam', note: { ar: 'شرم الولي في وادي الجمال: طبيعي تماماً.', en: 'Sharm El Luli, Wadi El Gemal: entirely wild.' } },
+      { dest: 'hurghada', note: { ar: 'جزيرة الجفتون: رملة بيضا في قلب محمية.', en: 'Giftun Island: white sand inside a protectorate.' } },
+      { dest: 'north-coast', note: { ar: 'سيدي عبد الرحمن: أهدى خليج على الساحل.', en: 'Sidi Abdel Rahman: the calmest bay on the coast.' } },
+      { dest: 'sharm-el-sheikh', note: { ar: 'رأس محمد: شعاب ومانجروف وبحيرة سحرية.', en: 'Ras Mohammed: reefs, mangroves and a magic lake.' } },
+      { dest: 'marsa-alam', note: { ar: 'أبو دباب: خليج السلاحف.', en: 'Abu Dabbab: the turtle bay.' } },
+      { dest: 'nuweiba', note: { ar: 'رأس الشيطان: عشة على الرملة وشعاب قدامك.', en: 'Ras Shitan: a hut on the sand and reef in front.' } },
+      { dest: 'el-gouna', note: { ar: 'جزيرة المانجروف: هدوء على بعد دقايق بالمركب.', en: 'Mangrove Island: calm a few minutes by boat.' } },
+      { dest: 'alexandria', note: { ar: 'المنتزه: شاطئ وسط حدائق ملكية.', en: 'Montaza: a beach inside royal gardens.' } },
+    ],
+  },
+  {
+    slug: 'low-budget',
+    title: { ar: 'أماكن تسافرها بأقل ميزانية', en: 'Places to go on the smallest budget' },
+    dek: { ar: 'كامبات وقطارات وأكل شعبي — رحلات حقيقية بأقل من تمن ويك إند في القاهرة.', en: 'Camps, trains and street food — real trips for less than a Cairo weekend.' },
+    cover: 'nuw-camp',
+    items: [
+      { dest: 'dahab', note: { ar: 'كامب في اللايت هاوس وسنوركل ببلاش تقريباً.', en: 'A Lighthouse camp and near-free snorkelling.' } },
+      { dest: 'nuweiba', note: { ar: 'عشة بأقل من تمن وجبة في مطعم.', en: 'A hut for less than a restaurant meal.' } },
+      { dest: 'fayoum', note: { ar: 'رحلة يوم بالعربية مع صحابك.', en: 'A car day trip with friends.' } },
+      { dest: 'siwa', note: { ar: 'نُزل بسيطة وعجل بدل التاكسي.', en: 'Simple guesthouses and bikes instead of taxis.' } },
+      { dest: 'alexandria', note: { ar: 'قطر وترام وفول وسمك — مصيف كامل.', en: 'Train, tram, foul and fish — a full getaway.' } },
+    ],
+  },
+  {
+    slug: 'friends',
+    title: { ar: 'رحلات صحاب', en: 'Trips with friends' },
+    dek: { ar: 'أماكن معمولة للجروبات: مغامرة بالنهار وقعدة حلوة بالليل.', en: 'Group-made places: adventure by day, good company by night.' },
+    cover: 'sinai-safari',
+    items: [
+      { dest: 'dahab', note: { ar: 'غطس وجبل وسهر على الممشى.', en: 'Diving, mountains and promenade nights.' } },
+      { dest: 'siwa', note: { ar: 'سفاري وساند بورد وسما مليانة نجوم.', en: 'Safari, sandboarding and a star-filled sky.' } },
+      { dest: 'north-coast', note: { ar: 'شاليه كبير مقسوم على الكل.', en: 'A big chalet split many ways.' } },
+      { dest: 'hurghada', note: { ar: 'مركب للجفتون وكوادز في الصحرا.', en: 'A Giftun boat and desert quads.' } },
+      { dest: 'fayoum', note: { ar: 'كامب ونار وشوي.', en: 'Camp, fire and barbecue.' } },
+    ],
+  },
+  {
+    slug: 'honeymoon',
+    title: { ar: 'أفضل أماكن شهر العسل', en: 'Best honeymoon places' },
+    dek: { ar: 'بحر هادي وغروب على النيل وخصوصية — لبداية تستاهلها.', en: 'Calm seas, Nile sunsets and privacy — a start worth remembering.' },
+    cover: 'asw-feluccas',
+    items: [
+      { dest: 'el-gouna', note: { ar: 'عشا على المارينا وفيلا على البحيرة.', en: 'Marina dinners and a lagoon villa.' } },
+      { dest: 'aswan', note: { ar: 'فلوكة على الغروب وفندق تاريخي.', en: 'A sunset felucca and a historic hotel.' } },
+      { dest: 'marsa-alam', note: { ar: 'منتجع هادي وسلاحف الصبح.', en: 'A quiet resort and morning turtles.' } },
+      { dest: 'sharm-el-sheikh', note: { ar: 'خدمة كاملة ومنظر بحر.', en: 'Full service and sea views.' } },
+      { dest: 'siwa', note: { ar: 'لودج معزول وعشا على ضوء الشموع.', en: 'A secluded lodge and candlelit dinners.' } },
+    ],
+  },
+  {
+    slug: 'sinai-adventures',
+    title: { ar: 'مغامرات في سيناء', en: 'Sinai adventures' },
+    dek: { ar: 'جبال ووديان وشعاب — سيناء الحقيقية بتبدأ لما تبعد عن الفندق.', en: 'Mountains, canyons and reefs — real Sinai starts beyond the hotel.' },
+    cover: 'sinai-sunrise',
+    items: [
+      { dest: 'dahab', note: { ar: 'جبل موسى بالليل والشروق من القمة.', en: 'Mount Sinai by night and sunrise at the top.' } },
+      { dest: 'nuweiba', note: { ar: 'الكانيون الملون وعين خضرة.', en: 'The Coloured Canyon and Ain Khudra.' } },
+      { dest: 'dahab', note: { ar: 'المشي من البلو هول لأبو جالوم.', en: 'Walking from the Blue Hole to Abu Galum.' } },
+      { dest: 'sharm-el-sheikh', note: { ar: 'غطس في رأس محمد وتيران.', en: 'Diving Ras Mohammed and Tiran.' } },
+      { dest: 'ras-sudr', note: { ar: 'كايت في هوا سدر الثابت.', en: 'Kiting in Sudr\'s steady wind.' } },
+    ],
+  },
+  {
+    slug: 'family-summer',
+    title: { ar: 'مصايف العائلات', en: 'Family summer escapes' },
+    dek: { ar: 'مية ضحلة وخدمات قريبة ومسافات معقولة من القاهرة.', en: 'Shallow water, services close by and sensible distances from Cairo.' },
+    cover: 'nc-sidiabdelrahman',
+    items: [
+      { dest: 'north-coast', note: { ar: 'سيدي عبد الرحمن والقرى الهادية.', en: 'Sidi Abdel Rahman and the quieter villages.' } },
+      { dest: 'ain-sokhna', note: { ar: 'ساعة ونص ويكون العيال في البيسين.', en: 'Ninety minutes and the kids are in the pool.' } },
+      { dest: 'ras-sudr', note: { ar: 'قرى إقامة كاملة ومية هادية.', en: 'Full-board villages and calm water.' } },
+      { dest: 'hurghada', note: { ar: 'منتجعات شامل وأكوا بارك.', en: 'All-inclusive resorts and aqua parks.' } },
+      { dest: 'alexandria', note: { ar: 'المنتزه وآيس كريم بحري.', en: 'Montaza and ice cream in Bahary.' } },
+    ],
+  },
+  {
+    slug: 'weekend',
+    title: { ar: 'رحلات الويك إند', en: 'Weekend trips' },
+    dek: { ar: 'تخرج الخميس وترجع السبت — من غير إجازة إضافية.', en: 'Out Thursday, back Saturday — no extra leave needed.' },
+    cover: 'sokhna-coast',
+    items: [
+      { dest: 'ain-sokhna', note: { ar: 'الأقرب للبحر الأحمر.', en: 'The nearest Red Sea.' } },
+      { dest: 'fayoum', note: { ar: 'ليلة تحت النجوم.', en: 'A night under the stars.' } },
+      { dest: 'alexandria', note: { ar: 'قطر الصبح وسمك الضهر.', en: 'Morning train, fish at lunch.' } },
+      { dest: 'ras-sudr', note: { ar: 'بحر وهوا وكايت.', en: 'Sea, wind and kites.' } },
+    ],
+  },
+  {
+    slug: 'unexpected',
+    title: { ar: 'أماكن خارج التوقعات', en: 'Places beyond expectations' },
+    dek: { ar: 'لو فاكر إنك شفت مصر كلها — فكر تاني.', en: 'Think you\'ve seen Egypt? Think again.' },
+    cover: 'fay-hitan',
+    items: [
+      { dest: 'fayoum', note: { ar: 'حيتان عمرها ٤٠ مليون سنة في الصحرا.', en: '40-million-year-old whales in the desert.' } },
+      { dest: 'siwa', note: { ar: 'تطفو في بحيرة ملح.', en: 'Float in a salt lake.' } },
+      { dest: 'marsa-alam', note: { ar: 'عروس البحر في مرسى مريرة.', en: 'Dugongs at Marsa Murena.' } },
+      { dest: 'nuweiba', note: { ar: 'كانيون بألوان قوس قزح.', en: 'A rainbow-coloured canyon.' } },
+    ],
+  },
+  {
+    slug: 'south-egypt',
+    title: { ar: 'اكتشف جنوب مصر', en: 'Discover Southern Egypt' },
+    dek: { ar: 'معابد وفلايك ونوبة — رحلة في قلب التاريخ.', en: 'Temples, feluccas and Nubia — a journey to the heart of history.' },
+    cover: 'lux-balloon',
+    items: [
+      { dest: 'luxor', note: { ar: 'بالون الفجر فوق البر الغربي.', en: 'A dawn balloon over the West Bank.' } },
+      { dest: 'aswan', note: { ar: 'فيلة والقرية النوبية.', en: 'Philae and the Nubian village.' } },
+      { dest: 'aswan', note: { ar: 'أبو سمبل مع أول ضوء.', en: 'Abu Simbel at first light.' } },
+      { dest: 'luxor', note: { ar: 'باخرة نيلية لأسوان.', en: 'A Nile cruise to Aswan.' } },
+    ],
+  },
+];
+
+export const COLL_BY_SLUG: Record<string, Collection> = Object.fromEntries(COLLECTIONS.map((c) => [c.slug, c]));
