@@ -1,0 +1,19 @@
+{
+	"appId": "com.laffefni.shokran",
+	"appName": "لففني شكراً",
+	"webDir": "dist",
+	"backgroundColor": "#123B50",
+	"plugins": {
+		"SystemBars": {
+			"insetsHandling": "native",
+			"style": "DARK"
+		},
+		"SplashScreen": {
+			"launchShowDuration": 1500,
+			"launchAutoHide": true,
+			"backgroundColor": "#123B50",
+			"showSpinner": false,
+			"androidScaleType": "CENTER_CROP"
+		}
+	}
+}

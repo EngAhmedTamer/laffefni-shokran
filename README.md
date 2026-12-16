@@ -1,6 +1,6 @@
 # لففني شكراً — LAFFEFNI SHOKRAN
 
-An Arabic-first (RTL) and English (LTR) travel discovery and planning site for Egypt. It is front-end only: React, TypeScript, Vite, Tailwind CSS, React Router, Framer Motion, Lucide and Leaflet.
+An Arabic-first (RTL) and English (LTR) travel discovery and planning site for Egypt. It's live at https://engahmedtamer.github.io/laffefni-shokran/ and works on desktop and mobile browsers. It is front-end only: React, TypeScript, Vite, Tailwind CSS, React Router, Framer Motion, Lucide and Leaflet.
 
 ## Run it
 
@@ -60,18 +60,4 @@ Every push to `main` triggers `.github/workflows/deploy-pages.yml`, which builds
 The site is also a PWA: on a phone, open it in Chrome and choose **Add to Home screen** to install it like an app.
 It works offline for pages you've already opened.
 
-## Android app
-
-The `android/` folder holds a Capacitor 9 project that wraps the same site. App id: `com.laffefni.shokran`.
-The app name is "لففني شكراً" on Arabic phones and "Laffefni Shokran" on English ones. The app opens in Arabic
-unless the phone's language is English only, and the language button in the header switches any time.
-
-- **Automatic APK:** every push to `main` runs `.github/workflows/android.yml`. It builds a debug APK and attaches it
-  to a new GitHub Release (`app-build-N`). Download `laffefni-shokran.apk` from **Releases** on your phone to install it.
-- **Locally:** Node 24+ is required by the Capacitor CLI. Run `npm run cap:sync`, then `npm run android:open` to work in Android Studio,
-  or `npm run android:apk` for the APK on its own.
-- **Play Store:** create a signing key and build a release bundle (`./gradlew bundleRelease`) with your keystore. The CI APK is
-  debug-signed, which is fine for sideloading and testing but can't be uploaded to Google Play.
-- External links (photo credits, the map attribution) open in an in-app browser tab, and the Android back button closes
-  dialogs first, then goes back, then exits from the home screen.
-- Icons and splash screens come from `resources/mark.svg` via `python3 scripts/gen_icons.py`.
+Icons come from `resources/mark.svg` via `python3 scripts/gen_icons.py`.
